@@ -24,14 +24,14 @@ function compute(){
  if(plan==='none')lvl=null;
  return {pkg:pkg,size:size,note:note,lvl:lvl,plan:plan}}
 function render(r){
- var base=document.body.dataset.root||'';
+ var formEl=document.getElementById('qform');
+ var quote=formEl.dataset.quote||((formEl.dataset.base||'')+'get-my-quote/');
  var h='<h2 tabindex="-1" id="qrh">Your suggested package</h2><div class="pkgc"><p class="kicker">Suggested for you</p><h3>'+r.pkg.name+(r.pkg.name!=='Ready-Made'?' · '+r.size:'')+'</h3>';
  if(r.pkg.name==='Ready-Made')h+='<p>'+r.size+'. We add your logo, photos, colors and words.</p>';
- h+='<p class="pricetag"><span class="draftprice">Draft pricing</span><b>'+r.pkg.price+'</b>'+(r.pkg.kindLabel?'<span>'+r.pkg.kindLabel+'</span>':'')+'</p>';
  if(r.note)h+='<p>'+r.note+'</p>';
- h+='<p class="small">Your exact price comes with your quote, based on what you picked.</p></div>';
- h+='<div class="pkgc"><p class="kicker">Monthly help</p><h3>'+(r.lvl?'Peace of Mind Plan · '+r.lvl:'No monthly plan')+'</h3><p>'+(r.lvl?'We keep your website running, safe and up to date. The plan starts at $199 a month (draft pricing). Ask for the price of this level in your quote.':'That’s fine. Your finished website is yours either way, and you can add the plan later.')+'</p></div>';
- h+='<p><a class="btn btn-primary" href="'+document.getElementById('qform').dataset.contact+'">Book a call</a> <a class="btn btn-ghost" href="'+r.pkg.link.replace(/^/,document.getElementById('qform').dataset.base)+'">See '+r.pkg.name+'</a> <button class="btn btn-ghost" type="button" id="qagain">Start over</button></p><p class="small">Design preview. Nothing was sent or saved.</p>';
+ h+='<p>Starting prices and a written quote are on the next step, after you share your name and email.</p></div>';
+ h+='<div class="pkgc"><p class="kicker">Monthly help</p><h3>'+(r.lvl?'Peace of Mind Plan · '+r.lvl:'No monthly plan')+'</h3><p>'+(r.lvl?'We keep your website running, safe and up to date. The price for this level comes with your tailored quote.':'That’s fine. Your finished website is yours either way, and you can add the plan later.')+'</p></div>';
+ h+='<p><a class="btn btn-primary" href="'+quote+'">Get a tailored quote</a> <a class="btn btn-ghost" href="'+formEl.dataset.contact+'">Book a call</a> <a class="btn btn-ghost" href="'+r.pkg.link.replace(/^/,formEl.dataset.base)+'">See '+r.pkg.name+'</a> <button class="btn btn-ghost" type="button" id="qagain">Start over</button></p><p class="small">Design preview. Nothing was sent or saved.</p>';
  res.innerHTML=h;res.hidden=false;form.hidden=true;prog.hidden=true;document.getElementById('qrh').focus();
  document.getElementById('qagain').onclick=function(){form.reset();i=0;res.hidden=true;form.hidden=false;prog.hidden=false;show()}}
 next.onclick=function(){var list=active(),s=list[i];
