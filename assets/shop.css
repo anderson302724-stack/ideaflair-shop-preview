@@ -95,6 +95,6 @@ footer{background:#fff;border-top:1px solid var(--stone);padding:24px 0;font-siz
 .up-p{max-width:720px;color:#fff;margin-bottom:18px}.up-head p:last-child{margin-bottom:0}
 .pkgs{display:grid;gap:14px;padding:26px 0 8px}.pkg{background:#fff;border:1px solid var(--stone);border-radius:var(--r);padding:18px 20px}.pkg h2{margin-bottom:6px}.pkg details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
 .gl{display:grid;gap:14px;margin:10px 0 20px}.gcard{background:#fff;border:1px solid var(--stone);border-radius:var(--r);padding:16px 18px}.gcard h3{font-size:21px;margin-bottom:6px}.gcard p{color:var(--muted)}
-.dthumb img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:420px;width:auto}
+.dthumb img{display:block;margin:0 auto;width:min(100%,308px);height:auto;aspect-ratio:11/15}
 .shop h2,.cats h2{margin-bottom:12px}
 @media(min-width:900px){.pkgs{grid-template-columns:repeat(3,1fr)}.gl{grid-template-columns:repeat(2,1fr)}}
