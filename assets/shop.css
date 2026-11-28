@@ -82,7 +82,7 @@ footer{background:#fff;border-top:1px solid var(--stone);padding:24px 0;font-siz
 @media(max-width:600px){.hide-sm{display:none}}
 @media(min-width:640px){.cat-grid,.grid{grid-template-columns:repeat(2,1fr)}.steps,.up-grid{grid-template-columns:repeat(3,1fr)}.wrap{padding:0 28px}.hero{padding:56px 0 40px}}
 @media(min-width:980px){.cat-grid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.dgrid{grid-template-columns:420px 1fr;gap:44px}}
-@media(max-width:600px){.menu a:nth-child(-n+2){display:none}.logo img{height:40px}.thumb{height:210px}}
+@media(max-width:600px){.menu a{padding:10px 7px;font-size:14px}.nav{gap:8px}.logo img{height:40px}.thumb{height:210px}}
 
 .crumbs{padding-top:14px;padding-bottom:2px}.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:var(--muted)}
 .crumbs li+li:before{content:"/";margin-right:8px;color:var(--muted)}.crumbs a{color:var(--teal);font-weight:600}
