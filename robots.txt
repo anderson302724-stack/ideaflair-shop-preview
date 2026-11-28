@@ -1,2 +1,3 @@
+# PREVIEW ONLY. At launch: replace with Allow: / and point to https://ideaflair.com/sitemap.xml
 User-agent: *
 Disallow: /
