@@ -132,11 +132,11 @@ footer{background:#fff;border-top:1px solid var(--stone);padding:24px 0;font-siz
 .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{font-weight:600}
 .cform fieldset{border:1px solid var(--stone);border-radius:var(--r);padding:14px;display:grid;gap:12px;background:#fff}.cform legend{font-weight:800;padding:0 6px}.cform .chk{display:flex;gap:10px;align-items:center;font-weight:600}.cform .chk input{width:22px;height:22px;min-height:0;accent-color:#0F5C5C}
 /* Option A — Deep navy. Chosen 2026-11-28. Appended to shop.css by build_prod.sh
-   so later rebuilds keep it. Sub pages: white sticky top bar (logo sits on it
-   with no plate, same as home); section tabs stay on that white bar;
-   navy-to-teal gradient + licensed photo behind the rolling hero band
-   (breadcrumbs, kicker, H1, lead); soft body tints.
-   Footer is navy site-wide (home included). Home header and home hero are unchanged. */
+   so later rebuilds keep it. Every page uses the same white sticky top bar as
+   home (logo sits on it with no plate; main nav in dark text; no Home link,
+   no section tab row). Navy-to-teal gradient + licensed photo behind the
+   rolling hero band (breadcrumbs like Home / Guides, kicker, H1, lead).
+   Soft body tints. Footer is navy site-wide (home included). Home hero is unchanged. */
 body.subpage{
   --band:#0E1B33;
   --band-ink:#FFFFFF;
@@ -151,31 +151,31 @@ body.subpage{
   --btn-primary-ink:#0A4545;
 }
 body.subpage{background:var(--page,#F5F8F9)}
-/* Sticky top bar stays white like home so the logo needs no plate. */
+/* Every page: sticky white bar identical to home. Logo has no plate.
+   Main nav stays dark and readable. Section tab rows are gone. */
+header,
+body.home header,
 body.subpage header{
   background:rgba(255,255,255,.96);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--stone,#D5DFDF);
 }
+header .logo,
+body.home header .logo,
 body.subpage header .logo{
   background:transparent;
   border-radius:0;
   padding:0;
+  box-shadow:none;
 }
-/* Section tabs sit on the sticky white bar, not on the navy hero. One
-   stone line under the tabs (or under the logo row when there is no subnav). */
-body.subpage header:has(.subnav){border-bottom:none}
-body.subpage header .subnav{
-  background:transparent;
-  border-bottom:1px solid var(--stone,#D5DFDF);
+header .menu a,
+body.subpage header .menu a{
+  color:var(--ink,#1C1A17);
 }
-body.subpage header .subnav a{color:var(--muted,#44504F)}
-body.subpage header .subnav a:hover{color:var(--ink,#1C1A17)}
-body.subpage header .subnav a.on{color:var(--ink,#1C1A17);border-color:var(--teal,#0F5C5C)}
-body.subpage header .subnav a:focus-visible{
-  outline:3px solid var(--teal,#0F5C5C);
-  outline-offset:2px;
+body.subpage header .mmenu summary{
+  color:var(--teal,#0F5C5C);
+  border-color:var(--teal,#0F5C5C);
 }
 /* Colored band (crumbs + hero) lives in <main> and scrolls under the
    sticky white bar. Photo under a navy→teal-navy gradient overlay. Overlay
