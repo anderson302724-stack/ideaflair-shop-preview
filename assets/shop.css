@@ -313,14 +313,16 @@ footer a:focus-visible{
 }
 
 /* Larger reversed footer logo (white IDEA + #FF8FB8 flair on navy).
-   Default A: centered at the top of the footer.
-   ?footer=b (html.footer-b): logo in a left column, links beside it. */
+   Logo in a left column, links and legal beside it; stacks on small screens. */
 footer{padding:36px 0 28px}
 .footer-logo{
   display:block;
   width:max-content;
-  margin:0 auto 22px;
+  margin:0;
   border-radius:8px;
+  grid-column:1;
+  grid-row:1 / span 2;
+  align-self:center;
 }
 .footer-logo img{
   display:block;
@@ -332,13 +334,7 @@ footer{padding:36px 0 28px}
   outline:3px solid #9EDDDD;
   outline-offset:3px;
 }
-@media(max-width:600px){
-  footer{padding:28px 0 24px}
-  .footer-logo{margin-bottom:18px}
-  .footer-logo img{width:170px}
-}
-html.footer-b .footer-logo{margin:0}
-html.footer-b footer .wrap{
+footer .wrap{
   display:grid;
   grid-template-columns:auto 1fr;
   grid-template-rows:auto auto;
@@ -346,29 +342,28 @@ html.footer-b footer .wrap{
   row-gap:10px;
   align-items:center;
 }
-html.footer-b .footer-logo{
-  grid-column:1;
-  grid-row:1 / span 2;
-  align-self:center;
-}
-html.footer-b .fnav{
+footer .fnav{
   grid-column:2;
   grid-row:1;
   margin-bottom:0;
 }
-html.footer-b .footer-legal{
+.footer-legal{
   grid-column:2;
   grid-row:2;
 }
+@media(max-width:600px){
+  footer{padding:28px 0 24px}
+  .footer-logo img{width:170px}
+}
 @media(max-width:720px){
-  html.footer-b footer .wrap{
+  footer .wrap{
     display:flex;
     flex-direction:column;
     align-items:flex-start;
     gap:0;
   }
-  html.footer-b .footer-logo{margin:0 0 20px;align-self:flex-start}
-  html.footer-b .fnav{margin-bottom:10px}
+  .footer-logo{margin:0 0 20px;align-self:flex-start}
+  footer .fnav{margin-bottom:10px}
 }
 
 
