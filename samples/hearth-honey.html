@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearth &amp; Honey Bakery — Concept design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Iowan Old Style",serif;color:#2A2118;background:#F7F0E6}
+.concept-ribbon{display:block;text-align:center;background:#2F4A3C;color:#F7F0E6;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#F7F0E6;border-bottom:1px solid #E4D5C0;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2F4A3C}
+.brand svg{width:44px;height:44px}
+.brand b{display:block;font-size:18px;line-height:1}
+.brand span{display:block;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.18em;margin-top:3px}
+nav{display:flex;gap:18px;font:600 14px/1 system-ui,sans-serif}
+nav a{color:#2A2118;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:#9C4A2B;color:#F7F0E6;border-radius:6px;text-decoration:none;font:700 14px system-ui,sans-serif}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:420px}
+.hero-copy{padding:56px 36px 48px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font:700 12px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9C4A2B;margin-bottom:12px}
+h1{font-size:48px;line-height:1.05;font-weight:700;max-width:12em}
+.hero-copy p{margin:16px 0 22px;font-size:18px;color:#5A4A38;max-width:28em}
+.hero-art{background:#2F4A3C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.loaves{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px;width:100%;max-width:360px}
+.loaf{background:#C46A3A;border-radius:40px 40px 18px 18px;height:90px;position:relative;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.loaf:nth-child(2){background:#E0A15A;height:110px;margin-top:20px}
+.loaf:nth-child(3){background:#D9834F;height:100px}
+.loaf:nth-child(4){background:#F3D7A0;height:86px;margin-top:12px}
+.loaf::after{content:"";position:absolute;left:20%;right:20%;top:18px;height:6px;border-radius:4px;background:rgba(90,40,16,.25)}
+.band{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff}
+.band article{padding:24px 22px;border-right:1px solid #E4D5C0}
+.band article:last-child{border:0}
+.band h2{font-size:20px;margin-bottom:6px;color:#2F4A3C}
+.band p{font:16px/1.45 system-ui,sans-serif;color:#5A4A38}
+
+@media(max-width:720px){
+  header nav{display:none}
+  header{padding:12px 16px;gap:10px}
+  header .btn{min-height:36px;padding:0 10px;font-size:12px;white-space:nowrap}
+  .hero{grid-template-columns:1fr}
+  h1{font-size:32px}
+  .hero-copy{padding:28px 20px}
+  .band,.list,.row,.services{grid-template-columns:1fr}
+  .band article,.list article,.row article{border-right:0;border-bottom:1px solid #E4D5C0}
+  .panels{grid-template-columns:1fr 1fr}
+}
+</style></head>
+<body>
+<div class="concept-ribbon">Concept design</div>
+<header>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2F4A3C"/><path d="M28 12c9 9 13 16 13 24a13 13 0 0 1-26 0c0-8 4-15 13-24z" fill="#F3D7A0"/><path d="M28 20c5 6 8 11 8 16a8 8 0 1 1-16 0c0-5 3-10 8-16z" fill="#C46A3A"/></svg>
+    <span><b>Hearth &amp; Honey</b><span>BAKERY</span></span>
+  </a>
+  <nav><a href="#">Menu</a><a href="#">Hours</a><a href="#">Visit</a></nav>
+  <a class="btn" href="#">See this week’s breads</a>
+</header>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Baked before we open</p>
+    <h1>Fresh loaves, sticky buns, and a quiet corner table.</h1>
+    <p>A neighborhood bakery concept: a simple menu, a weekly bread list, and a page that’s easy to scan on a phone.</p>
+    <a class="btn" href="#">View the menu</a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="loaves"><div class="loaf"></div><div class="loaf"></div><div class="loaf"></div><div class="loaf"></div></div></div>
+</section>
+<section class="band">
+  <article><h2>Morning buns</h2><p>Cardamom, cinnamon, and a little honey glaze.</p></article>
+  <article><h2>Daily loaves</h2><p>Country sourdough, sesame wheat, and olive focaccia.</p></article>
+  <article><h2>Open early</h2><p>Wednesday through Sunday, from 7 in the morning.</p></article>
+</section>
+</body></html>

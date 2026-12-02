@@ -1,0 +1,252 @@
+/* Pink preview integration: washes, entrance, mobile reflow, subpage heroes, reveal.
+   Transform/opacity only. */
+
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script.ttf) format("truetype")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/fraunces-italic.ttf) format("truetype")}
+
+/* ---- Home header tints with the active slide (stays a light sticky bar) ---- */
+body.home.pal-pink{--home-header-bg:rgba(253,234,241,.96)}
+body.home.pal-pink header{
+  background:var(--home-header-bg);
+  transition:background-color .8s ease;
+  border-bottom-color:rgba(201,163,176,.35);
+}
+
+/* ---- Per-slide color washes (crossfade via opacity) ---- */
+.hshow-washes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hshow-washes .wash{
+  position:absolute;inset:-8%;
+  opacity:0;
+  transition:opacity .85s ease;
+  background-color:#F8EBF0;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+.hshow-washes .wash.is-on{opacity:1}
+/* 1 Build it — soft pink */
+.wash-1{
+  background-color:#F8EBF0;
+  background-image:
+    radial-gradient(ellipse 95% 80% at 8% -10%, rgba(247,168,196,.32) 0%, rgba(253,234,241,0) 68%),
+    radial-gradient(ellipse 90% 75% at 108% 30%, rgba(247,168,196,.20) 0%, rgba(246,238,242,0) 70%),
+    linear-gradient(165deg,#FDEAF1 0%,#F8EBF0 42%,#F6EEF2 72%,#F4E8EE 100%);
+}
+/* 2 Free resources — warm cream */
+.wash-2{
+  background-color:#F7F3EE;
+  background-image:
+    radial-gradient(ellipse 95% 80% at 12% -8%, rgba(232,196,160,.28) 0%, rgba(251,246,239,0) 68%),
+    radial-gradient(ellipse 80% 70% at 100% 40%, rgba(201,163,140,.14) 0%, rgba(247,243,238,0) 70%),
+    linear-gradient(165deg,#FBF6EF 0%,#F7F3EE 48%,#F3EEE6 100%);
+}
+/* 3 Checklist — soft lilac */
+.wash-3{
+  background-color:#F3EEF5;
+  background-image:
+    radial-gradient(ellipse 90% 80% at 0% 0%, rgba(196,168,214,.26) 0%, rgba(246,240,247,0) 68%),
+    radial-gradient(ellipse 80% 70% at 100% 80%, rgba(247,168,196,.16) 0%, rgba(243,238,245,0) 70%),
+    linear-gradient(165deg,#F6F0F7 0%,#F3EEF5 50%,#EEE8F2 100%);
+}
+/* 4 Get a quote — pale teal mist (distinct from the pink slide) */
+.wash-4{
+  background-color:#E8F1F0;
+  background-image:
+    radial-gradient(ellipse 95% 80% at 10% -10%, rgba(15,92,92,.10) 0%, rgba(238,244,243,0) 68%),
+    radial-gradient(ellipse 80% 70% at 100% 30%, rgba(14,27,51,.05) 0%, rgba(232,241,240,0) 70%),
+    linear-gradient(165deg,#EEF4F3 0%,#E8F1F0 48%,#E3EEED 100%);
+}
+/* 5 Did you know — warm sand */
+.wash-5{
+  background-color:#F4F0E6;
+  background-image:
+    radial-gradient(ellipse 90% 80% at 8% 0%, rgba(212,180,120,.22) 0%, rgba(247,243,234,0) 68%),
+    radial-gradient(ellipse 80% 70% at 110% 60%, rgba(176,48,94,.06) 0%, rgba(244,240,230,0) 70%),
+    linear-gradient(165deg,#F7F3EA 0%,#F4F0E6 50%,#F0EBE1 100%);
+}
+.pal-pink .hshow .grain{
+  /* shared dither over whichever wash is showing */
+  z-index:1;
+}
+.pal-pink .hhero.hshow{background:transparent}
+.pal-pink .hshow .mesh{display:none} /* washes replace the old single mesh */
+
+/* Before entrance starts, hide only the decorative pieces (not the LCP laptop) */
+@media (prefers-reduced-motion: no-preference) {
+  body.js-ready .pal-pink [data-magnet]:not(.enter):not(.is-settled),
+  .js-ready.pal-pink [data-magnet]:not(.enter):not(.is-settled){
+    opacity:0;
+  }
+}
+
+/* ---- Entrance: slide/rise in, then bob ---- */
+.pal-pink .enter{
+  animation:pink-enter .85s cubic-bezier(.22,.7,.2,1) both;
+}
+@keyframes pink-enter{
+  from{transform:translate3d(var(--ex,0px),var(--ey,40px),0);opacity:0}
+  to{transform:translate3d(0,0,0);opacity:1}
+}
+.pal-pink .is-settled .bob-a,
+.pal-pink .is-settled .bob-b,
+.pal-pink .is-settled .bob-c,
+.pal-pink .is-settled .bob-d{animation-play-state:running}
+.pal-pink .bob-a,
+.pal-pink .bob-b,
+.pal-pink .bob-c,
+.pal-pink .bob-d{animation-play-state:paused}
+
+/* ---- Mobile: do not cover the mock website ---- */
+@media(max-width:899px){
+  .pal-pink .hslide-f3 .float-grade,
+  .pal-pink .hslide-f3 .float-stack,
+  .pal-pink .hslide-f3 .float-doc{
+    display:none;
+  }
+  .pal-pink .hslide-f3 .phone{z-index:3}
+  .pal-pink .hslide-f3 .device-stage{z-index:2}
+  .pal-pink .mini-browser{position:relative;z-index:3}
+  .pal-pink .hslide-site .mini-browser .concept-tag{
+    top:6px;right:8px;left:auto;
+  }
+}
+
+/* ---- Subpages: keep white sticky bar, crumbs + title block; light pink wash ---- */
+body.subpage{
+  --band:#F8EBF0;
+  --band-ink:#0E1B33;
+  --band-muted:#44504F;
+  --band-link:#0A4545;
+  --band-kicker:#B0305E;
+  --band-border:rgba(201,163,176,.35);
+  --tint:#F6EEF2;
+  --tint-edge:#E8D5DC;
+  --page:#F7F5F4;
+  --btn-primary-bg:#0F5C5C;
+  --btn-primary-ink:#fff;
+}
+body.subpage .hero-band{
+  background-color:#F8EBF0;
+  background-image:
+    radial-gradient(ellipse 90% 80% at 8% -20%, rgba(247,168,196,.34) 0%, rgba(253,234,241,0) 70%),
+    radial-gradient(ellipse 80% 70% at 100% 120%, rgba(15,92,92,.08) 0%, rgba(246,238,242,0) 68%),
+    linear-gradient(165deg,#FDEAF1 0%,#F8EBF0 48%,#F4E8EE 100%);
+  color:var(--band-ink);
+  position:relative;
+  overflow:hidden;
+}
+body.subpage .hero-band::after{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  opacity:.05;
+  background-image:url(dither.png);
+  background-size:256px 256px;
+  z-index:0;
+}
+body.subpage .hero-band::before{
+  content:"";
+  position:absolute;
+  width:48%;height:80%;
+  left:-8%;top:-30%;
+  background:radial-gradient(ellipse at center, rgba(247,168,196,.4) 0%, rgba(247,168,196,0) 70%);
+  pointer-events:none;
+  z-index:0;
+  animation:hero-accent 12s ease-in-out infinite;
+}
+@keyframes hero-accent{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.85}
+  50%{transform:translate3d(4%,6%,0) scale(1.08);opacity:1}
+}
+body.subpage .hero-band .crumbs,
+body.subpage .hero-band .hero{position:relative;z-index:1}
+body.subpage .hero-band .crumbs,
+body.subpage .hero-band .crumbs ol,
+body.subpage .hero-band .crumbs li{color:var(--band-muted)}
+body.subpage .hero-band .crumbs a{color:var(--band-link)}
+body.subpage .hero-band .crumbs a:hover{color:var(--band-ink);text-decoration:underline}
+body.subpage .hero-band .crumbs [aria-current="page"]{color:var(--band-ink)}
+body.subpage .hero-band .hero h1{color:var(--band-ink)}
+body.subpage .hero-band .hero .lead{color:var(--band-muted)}
+body.subpage .hero-band .hero .kicker{color:var(--band-kicker)}
+body.subpage .hero-band .hero a,
+body.subpage .hero-band .hero .lead a{color:var(--band-link)}
+body.subpage .hero-band .hero a:hover,
+body.subpage .hero-band .hero .lead a:hover{color:var(--band-ink)}
+body.subpage .hero-band .hero .btn-primary{
+  background:#0F5C5C;color:#fff;border-color:#0F5C5C;border-radius:6px;
+}
+body.subpage .hero-band .hero .btn-ghost{
+  background:transparent;color:#0A4545;border:2px solid #0A4545;border-radius:6px;
+}
+body.subpage .hero-band .hero a:focus-visible,
+body.subpage .hero-band .crumbs a:focus-visible{
+  outline:3px solid #0A4545;outline-offset:2px;
+}
+
+/* Teal CTA blocks stay teal */
+body.subpage main > section.ctaband,
+section.ctaband{
+  /* leave existing teal treatment in shop.css if present; don't recolor to pink */
+}
+
+/* ---- Scroll reveal (transform/opacity only) ---- */
+.will-reveal{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.will-reveal.is-in{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .pal-pink .enter,
+  body.subpage .hero-band::before,
+  .will-reveal{
+    animation:none !important;
+    transition:none !important;
+    transform:none !important;
+    opacity:1 !important;
+  }
+  .hshow-washes .wash{
+    transition:none !important;
+    animation:none !important;
+  }
+  .hshow-washes .wash:not(.is-on){opacity:0 !important}
+  .hshow-washes .wash.is-on{opacity:1 !important}
+  body.home.pal-pink header{transition:none}
+}
+
+body.home.pal-pink .hhero .lead,
+body.home.pal-pink .hslide .lead{color:#44504F}
+
+/* 48px tap targets for hero dots; visible mark stays a small pill */
+.pal-pink .hshow-dots{gap:0}
+.pal-pink .hshow-dots button{
+  width:48px;height:48px;padding:0;border:0;border-radius:0;
+  background:transparent;position:relative;
+}
+.pal-pink .hshow-dots button::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:10px;height:10px;border-radius:99px;
+  border:2px solid var(--ctrl-bg,#0E1B33);
+  background:transparent;
+  transform:translate(-50%,-50%);
+}
+.pal-pink .hshow-dots button[aria-current="true"]{
+  width:48px;background:transparent;
+}
+.pal-pink .hshow-dots button[aria-current="true"]::after{
+  width:22px;background:var(--ctrl-bg,#0E1B33);
+}
+/* Carousel dots: same 48px hit area */
+.carousel-dots{gap:0}
+.carousel-dots button{
+  width:48px;height:48px;padding:0;border:0;background:transparent;position:relative;
+}
+.carousel-dots button::after{
+  content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--navy,#0E1B33);background:transparent;transform:translate(-50%,-50%);
+}
+.carousel-dots button[aria-current="true"]::after{background:var(--navy,#0E1B33)}

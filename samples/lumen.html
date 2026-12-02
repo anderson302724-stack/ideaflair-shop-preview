@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Studio — Concept design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Palatino Linotype",serif;color:#2A2422;background:#FBF6F3}
+.concept-ribbon{display:block;text-align:center;background:#2A2422;color:#FBF6F3;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px}
+.dot{width:28px;height:28px;border:1.5px solid #8A4F30;border-radius:50%;display:grid;place-items:center}
+.dot i{width:10px;height:10px;background:#E8C4B0;border-radius:50%;display:block}
+nav{display:flex;gap:20px;font:500 14px/1 system-ui,sans-serif}
+nav a{color:#2A2422;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;background:#8A4F30;color:#FBF6F3;border-radius:6px;text-decoration:none;font:700 14px system-ui,sans-serif}
+.hero{padding:48px 32px 20px;text-align:center}
+.eyebrow{font:700 12px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4F30;margin-bottom:14px}
+h1{font-size:56px;font-weight:500;line-height:1.05}
+.hero p{margin:14px auto 24px;max-width:28em;font:17px/1.5 system-ui,sans-serif;color:#5A504C}
+.swatches{display:grid;grid-template-columns:1.2fr .8fr .8fr;min-height:280px;margin:8px 32px 0}
+.swatches div:nth-child(1){background:#E8C4B0}
+.swatches div:nth-child(2){background:#2A2422}
+.swatches div:nth-child(3){background:#8A4F30}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 32px;border:1px solid #E8DDD6;border-top:0;background:#fff}
+.list article{padding:22px 20px;border-right:1px solid #E8DDD6}
+.list article:last-child{border:0}
+.list h2{font-size:22px;font-weight:500;margin-bottom:6px}
+.list p{font:15px/1.45 system-ui,sans-serif;color:#5A504C}
+
+@media(max-width:720px){
+  header nav{display:none}
+  header{padding:12px 16px;gap:10px}
+  header .btn{min-height:36px;padding:0 10px;font-size:12px;white-space:nowrap}
+  .hero{grid-template-columns:1fr}
+  h1{font-size:32px}
+  .hero-copy{padding:28px 20px}
+  .band,.list,.row,.services{grid-template-columns:1fr}
+  .band article,.list article,.row article{border-right:0;border-bottom:1px solid #E4D5C0}
+  .panels{grid-template-columns:1fr 1fr}
+}
+</style></head>
+<body>
+<div class="concept-ribbon">Concept design</div>
+<header>
+  <div class="logo"><span class="dot" aria-hidden="true"><i></i></span> Lumen</div>
+  <nav><a href="#">Services</a><a href="#">The studio</a><a href="#">Visit</a></nav>
+  <a class="btn" href="#">Request a chair</a>
+</header>
+<section class="hero">
+  <p class="eyebrow">Hair studio concept</p>
+  <h1>Soft light, precise cuts.</h1>
+  <p>A calm salon homepage: the services, the studio, and a simple way to request a chair — without visual noise.</p>
+  <a class="btn" href="#">Request a chair</a>
+</section>
+<div class="swatches" aria-hidden="true"><div></div><div></div><div></div></div>
+<section class="list">
+  <article><h2>Cut &amp; shape</h2><p>Consultation, cut, and a style you can repeat at home.</p></article>
+  <article><h2>Color</h2><p>Gloss, lived-in color, and careful coverage work.</p></article>
+  <article><h2>The studio</h2><p>A quiet room, natural light, and unhurried appointments.</p></article>
+</section>
+</body></html>
