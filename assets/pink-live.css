@@ -280,10 +280,14 @@ body.home.pal-pink .hslide .lead{color:#44504F}
   letter-spacing:.05em;
 }
 @media(min-width:900px){
+  /* Equal 1fr side columns keep the fan+copy cluster optically centered
+     in the padded slide. Do not max-width the article itself (that shrinks
+     the carousel track slide and lets neighbors peek). */
   .pal-pink .hslide-res{
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    gap:40px 56px;
+    grid-template-columns:minmax(0,1fr) minmax(300px,540px) minmax(260px,26em) minmax(0,1fr);
+    column-gap:48px;
+    row-gap:40px;
     align-items:center;
     min-height:600px;
     overflow:hidden;
@@ -293,6 +297,7 @@ body.home.pal-pink .hslide .lead{color:#44504F}
     margin-right:0;
   }
   .pal-pink .hslide-res .fan{
+    grid-column:2;
     position:relative;
     margin:0;
     height:420px;
@@ -300,10 +305,11 @@ body.home.pal-pink .hslide .lead{color:#44504F}
     justify-self:stretch;
   }
   .pal-pink .hslide-res .copy{
+    grid-column:3;
     text-align:left;
     margin:0;
-    max-width:22em;
-    justify-self:start;
+    max-width:26em;
+    justify-self:stretch;
   }
   .pal-pink .hslide-res .hs-title{
     max-width:none;
@@ -363,3 +369,34 @@ body.home.pal-pink .hslide .lead{color:#44504F}
 /* Keep adjacent slides from bleeding into each other */
 .pal-pink .hslide{overflow:hidden}
 .pal-pink .hslide-res{overflow:hidden}
+
+/* ===== Desktop: center the remaining two-column slide clusters ===== */
+@media(min-width:900px){
+  .pal-pink .hslide-check{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(280px,28em) minmax(300px,480px) minmax(0,1fr);
+    column-gap:48px;
+    align-items:center;
+    min-height:640px;
+  }
+  .pal-pink .hslide-check .copy{
+    grid-column:2;
+    justify-self:stretch;
+    max-width:28em;
+  }
+  .pal-pink .hslide-check .check-paper{
+    grid-column:3;
+    justify-self:stretch;
+    margin-right:0;
+    max-width:none;
+    transform:none;
+  }
+  .pal-pink .hslide-check .rot-label{
+    position:static;
+    transform:none;
+  }
+  .pal-pink .hslide-site .mini-browser{margin-right:0}
+}
+
+/* Keep the "Ways to work" label inside the wrap's padded content box */
+.pal-pink #services .bento-lab{left:28px}
