@@ -1,8 +1,8 @@
 /* Pink preview integration: washes, entrance, mobile reflow, subpage heroes, reveal.
    Transform/opacity only. */
 
-@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script.ttf) format("truetype")}
-@font-face{font-family:Fraunces;font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/fraunces-italic.ttf) format("truetype")}
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script.woff) format("woff")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/fraunces-italic.woff) format("woff")}
 
 /* ---- Home header tints with the active slide (stays a light sticky bar) ---- */
 body.home.pal-pink{--home-header-bg:rgba(253,234,241,.96)}
@@ -70,31 +70,6 @@ body.home.pal-pink header{
 .pal-pink .hhero.hshow{background:transparent}
 .pal-pink .hshow .mesh{display:none} /* washes replace the old single mesh */
 
-/* Before entrance starts, hide only the decorative pieces (not the LCP laptop) */
-@media (prefers-reduced-motion: no-preference) {
-  body.js-ready .pal-pink [data-magnet]:not(.enter):not(.is-settled),
-  .js-ready.pal-pink [data-magnet]:not(.enter):not(.is-settled){
-    opacity:0;
-  }
-}
-
-/* ---- Entrance: slide/rise in, then bob ---- */
-.pal-pink .enter{
-  animation:pink-enter .85s cubic-bezier(.22,.7,.2,1) both;
-}
-@keyframes pink-enter{
-  from{transform:translate3d(var(--ex,0px),var(--ey,40px),0);opacity:0}
-  to{transform:translate3d(0,0,0);opacity:1}
-}
-.pal-pink .is-settled .bob-a,
-.pal-pink .is-settled .bob-b,
-.pal-pink .is-settled .bob-c,
-.pal-pink .is-settled .bob-d{animation-play-state:running}
-.pal-pink .bob-a,
-.pal-pink .bob-b,
-.pal-pink .bob-c,
-.pal-pink .bob-d{animation-play-state:paused}
-
 /* ---- Mobile: do not cover the mock website ---- */
 @media(max-width:899px){
   .pal-pink .hslide-f3 .float-grade,
@@ -102,6 +77,8 @@ body.home.pal-pink header{
   .pal-pink .hslide-f3 .float-doc{
     display:none;
   }
+  /* Reserve the tallest stacked slide so JS height-sync cannot shrink the hero (CLS). */
+  .pal-pink .hshow-viewport{min-height:920px}
   .pal-pink .hslide-f3 .phone{z-index:3}
   .pal-pink .hslide-f3 .device-stage{z-index:2}
   .pal-pink .mini-browser{position:relative;z-index:3}
@@ -250,3 +227,139 @@ body.home.pal-pink .hslide .lead{color:#44504F}
   border:2px solid var(--navy,#0E1B33);background:transparent;transform:translate(-50%,-50%);
 }
 .carousel-dots button[aria-current="true"]::after{background:var(--navy,#0E1B33)}
+
+
+/* ===== Refine typography: "it" is about half the cap size of the big words ===== */
+.hx-f .f-row{align-items:baseline;gap:.14em}
+.hx-f .f-it{
+  font-size:clamp(24px,4vw,48px);
+  font-weight:600;
+  font-style:italic;
+  line-height:1;
+  color:var(--hero-muted,#44504F);
+}
+@media(min-width:900px){
+  .hslide-f3 .hx-f .f-it{font-size:clamp(32px,4.5vw,59px)}
+}
+@media(max-width:899px){
+  .pal-pink .hx-f .f-it{font-size:clamp(24px,8.25vw,34px)}
+}
+
+/* ===== One-time glide-in, then still. No bob, tilt loops, or parallax. ===== */
+@media (prefers-reduced-motion: no-preference){
+  .js-ready .hslide.is-active .glide:not(.is-in){
+    opacity:0;
+    transform:translate3d(var(--ex,0px),var(--ey,28px),0);
+  }
+  .js-ready .hslide.is-active .glide.is-in{
+    opacity:1;
+    transform:translate3d(0,0,0);
+    transition:opacity .85s cubic-bezier(.22,.61,.36,1), transform .85s cubic-bezier(.22,.61,.36,1);
+  }
+}
+
+/* A hint of editorial angle lives on the inner page, not as a looping tilt */
+.pal-pink .hslide-f3 .float-doc{transform:none}
+.pal-pink .float-doc .doc-page{transform:rotate(-2.5deg);transform-origin:center bottom}
+
+/* ===== Slide 2: balanced, fully on-canvas cluster ===== */
+.pal-pink .hslide-res .res-1,
+.pal-pink .hslide-res .res-2,
+.pal-pink .hslide-res .res-3{transform:none}
+.pal-pink .res-card{
+  box-shadow:0 1px 2px rgba(14,27,51,.05),0 8px 20px rgba(14,27,51,.08),0 28px 50px rgba(14,27,51,.08);
+  border:1px solid rgba(14,27,51,.07);
+  border-radius:6px;
+}
+.pal-pink .res-card span{
+  max-width:calc(100% - 16px);
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+  font-size:9px;
+  letter-spacing:.05em;
+}
+@media(min-width:900px){
+  .pal-pink .hslide-res{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:40px 56px;
+    align-items:center;
+    min-height:600px;
+    overflow:hidden;
+    width:100%;
+    max-width:none;
+    margin-left:0;
+    margin-right:0;
+  }
+  .pal-pink .hslide-res .fan{
+    position:relative;
+    margin:0;
+    height:420px;
+    width:100%;
+    justify-self:stretch;
+  }
+  .pal-pink .hslide-res .copy{
+    text-align:left;
+    margin:0;
+    max-width:22em;
+    justify-self:start;
+  }
+  .pal-pink .hslide-res .hs-title{
+    max-width:none;
+    font-size:clamp(44px,5.2vw,76px);
+  }
+  /* Cluster stays inside the column: left + width <= 100% */
+  .pal-pink .hslide-res .res-1{width:40%;left:0;top:16%;z-index:1}
+  .pal-pink .hslide-res .res-2{width:44%;left:28%;top:2%;z-index:3}
+  .pal-pink .hslide-res .res-3{width:40%;left:60%;top:18%;z-index:2}
+}
+@media(max-width:899px){
+  .pal-pink .hslide-res{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  .pal-pink .hslide-res .fan{
+    width:min(100%,340px);
+    margin:0 auto;
+    min-height:230px;
+    height:230px;
+    position:relative;
+  }
+  .pal-pink .hslide-res .copy{text-align:center}
+  .pal-pink .hslide-res .hs-title{max-width:none;font-size:clamp(36px,11vw,48px)}
+  .pal-pink .hslide-res .res-1{width:40%;left:0;top:16%;z-index:1}
+  .pal-pink .hslide-res .res-2{width:44%;left:28%;top:0;z-index:3}
+  .pal-pink .hslide-res .res-3{width:40%;left:60%;top:18%;z-index:2}
+}
+
+/* ===== Premium, quiet polish ===== */
+.pal-pink .float-grade .grade-orb,
+.pal-pink .stack-layer,
+.pal-pink .mini-browser,
+.pal-pink .check-paper,
+.pal-pink .mini-health,
+.pal-pink .laptop-lid{
+  box-shadow:0 1px 2px rgba(14,27,51,.05),0 10px 24px rgba(14,27,51,.08),0 32px 56px rgba(14,27,51,.07);
+}
+.pal-pink .mini-browser{
+  border:1px solid rgba(14,27,51,.08);
+}
+.pal-pink .check-paper{
+  border:1px solid rgba(14,27,51,.07);
+}
+.pal-pink .btn-hero{
+  box-shadow:0 1px 2px rgba(14,27,51,.08),0 8px 18px rgba(14,27,51,.08);
+  letter-spacing:.01em;
+}
+.pal-pink .gcard,
+.pal-pink .health-card{
+  box-shadow:0 1px 2px rgba(14,27,51,.04),0 10px 28px rgba(14,27,51,.06);
+  border:1px solid rgba(14,27,51,.06);
+}
+
+/* Keep adjacent slides from bleeding into each other */
+.pal-pink .hslide{overflow:hidden}
+.pal-pink .hslide-res{overflow:hidden}

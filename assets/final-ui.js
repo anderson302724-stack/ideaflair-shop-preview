@@ -38,11 +38,13 @@
           viewport.style.height = "";
           return;
         }
-        const current = slides[index];
-        slides.forEach((s) => { s.style.alignSelf = "flex-start"; });
+        slides.forEach((s) => { s.style.alignSelf = "stretch"; });
         viewport.style.height = "auto";
-        const h = Math.ceil(current.getBoundingClientRect().height);
-        viewport.style.height = h + "px";
+        let max = 0;
+        slides.forEach((s) => {
+          max = Math.max(max, Math.ceil(s.getBoundingClientRect().height));
+        });
+        viewport.style.height = max + "px";
       }
 
       function offsetFor(i) { return -(i * 100); }
@@ -210,45 +212,6 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- Gentle parallax (transform only, desktop, skip if reduced) ---------- */
-  if (!reduce && fineHover) {
-    const layers = Array.from(document.querySelectorAll("[data-parallax]"));
-    if (layers.length) {
-      let ticking = false;
-      function apply() {
-        ticking = false;
-        const mid = window.innerHeight * 0.5;
-        layers.forEach((el) => {
-          const speed = parseFloat(el.getAttribute("data-parallax")) || 0.12;
-          const r = el.getBoundingClientRect();
-          const y = (r.top + r.height / 2 - mid) * speed * -0.15;
-          el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
-        });
-      }
-      window.addEventListener("scroll", () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(apply); }
-      }, { passive: true });
-    }
-  }
-
-  /* ---------- Magnetic / tilt hover on desktop ---------- */
-  if (!reduce && fineHover) {
-    document.querySelectorAll("[data-magnet]").forEach((el) => {
-      if (el.closest(".pal-pink")) return;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width - 0.5) * 12;
-        const y = ((e.clientY - r.top) / r.height - 0.5) * 12;
-        el.style.setProperty("--mx", x.toFixed(1) + "px");
-        el.style.setProperty("--my", y.toFixed(1) + "px");
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.setProperty("--mx", "0px");
-        el.style.setProperty("--my", "0px");
-      });
-    });
-  }
-
   /* ---------- Site Health example count-up (letter grade + meters) ---------- */
   const health = document.querySelector(".health-card");
   if (health) {
@@ -303,27 +266,6 @@
       io.observe(health);
     }
   }
-  /* ---------- Pink hero: mouse-move parallax on floaters (desktop only) ---------- */
-  const pinkHero = document.querySelector(".pal-pink [data-hero-show]");
-  if (pinkHero && !reduce && fineHover) {
-    pinkHero.addEventListener("pointermove", (e) => {
-      const r = pinkHero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      pinkHero.querySelectorAll("[data-magnet]").forEach((el) => {
-        const d = parseFloat(el.getAttribute("data-depth") || "10");
-        el.style.setProperty("--mx", (x * d * 2.2).toFixed(1) + "px");
-        el.style.setProperty("--my", (y * d * 2.2).toFixed(1) + "px");
-      });
-    });
-    pinkHero.addEventListener("pointerleave", () => {
-      pinkHero.querySelectorAll("[data-magnet]").forEach((el) => {
-        el.style.setProperty("--mx", "0px");
-        el.style.setProperty("--my", "0px");
-      });
-    });
-  }
-
   /* ---------- Interactive concept-site widget (slide 4) ---------- */
   document.querySelectorAll("[data-mini-site]").forEach((root) => {
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));

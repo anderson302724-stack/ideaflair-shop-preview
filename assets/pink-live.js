@@ -1,4 +1,4 @@
-/* Pink preview: slide washes, entrance motion, scroll reveal. Transform/opacity only. */
+/* Pink preview: slide washes, one-time glide-in, scroll reveal. Transform/opacity only. No loops, no parallax. */
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) document.body.classList.add("js-ready");
@@ -12,33 +12,32 @@
   ];
 
   function setWash(index) {
-    const wraps = document.querySelectorAll(".hshow-washes .wash");
-    wraps.forEach((w, i) => w.classList.toggle("is-on", i === index));
+    document.querySelectorAll(".hshow-washes .wash").forEach((w, i) => {
+      w.classList.toggle("is-on", i === index);
+    });
     if (document.body.classList.contains("pal-pink")) {
       document.body.style.setProperty("--home-header-bg", WASH_HEADER[index] || WASH_HEADER[0]);
     }
   }
 
   function playEntrance(slide) {
-    if (!slide || reduce) return;
-    const els = slide.querySelectorAll("[data-magnet], .mini-browser, .check-paper, .sticky, .mini-health, .fan");
-    els.forEach((el, i) => {
-      if (window.matchMedia("(max-width:899px)").matches && el.matches(".float-grade, .float-stack, .float-doc")) return;
-      el.classList.remove("is-settled");
-      el.classList.remove("enter");
-      void el.offsetWidth;
-      const fromLeft = el.classList.contains("float-grade") || el.classList.contains("res-1");
-      const fromRight = el.classList.contains("float-stack") || el.classList.contains("float-doc") || el.classList.contains("res-3");
-      el.style.setProperty("--ex", fromLeft ? "-36px" : fromRight ? "36px" : "0px");
-      el.style.setProperty("--ey", fromLeft || fromRight ? "12px" : "36px");
-      el.style.animationDelay = (80 + i * 90) + "ms";
-      el.classList.add("enter");
-      const done = () => {
-        el.classList.remove("enter");
-        el.classList.add("is-settled");
-        el.style.animationDelay = "";
-      };
-      el.addEventListener("animationend", done, { once: true });
+    if (!slide) return;
+    const els = slide.querySelectorAll(".glide");
+    els.forEach((el) => {
+      el.classList.remove("is-in");
+      el.style.transitionDelay = "";
+    });
+    if (reduce) {
+      els.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        els.forEach((el, i) => {
+          el.style.transitionDelay = (70 + i * 90) + "ms";
+          el.classList.add("is-in");
+        });
+      });
     });
   }
 
@@ -55,7 +54,6 @@
     });
   }
 
-  /* Scroll-reveal: skip first-screen content so LCP/hero stay visible; no layout animation. */
   if (!reduce) {
     const candidates = document.querySelectorAll(
       "main section, main .gcard, main .pkgc, main .health-card, main .fnc, main article.card, main .bento > *, main .carousel-slide, main .prose > h2, main .pkgrid .pkgc"

@@ -541,34 +541,6 @@ body.final{background:#F4F5F7;overflow-x:hidden}
   left:auto;
 }
 
-/* Bob wrappers: visible float, staggered; parent handles mouse parallax */
-.pal-pink [data-magnet]{
-  transform:translate3d(var(--mx,0px),var(--my,0px),0);
-  transition:transform .25s ease-out;
-  will-change:transform;
-}
-.pal-pink .bob{display:block;transform-origin:center center}
-.pal-pink .bob-a{animation:pink-bob-a 5.2s ease-in-out 0s infinite}
-.pal-pink .bob-b{animation:pink-bob-b 6.4s ease-in-out .55s infinite}
-.pal-pink .bob-c{animation:pink-bob-c 4.8s ease-in-out 1.1s infinite}
-.pal-pink .bob-d{animation:pink-bob-d 7s ease-in-out .3s infinite}
-@keyframes pink-bob-a{
-  0%,100%{transform:translate3d(0,0,0) rotate(-1.2deg)}
-  50%{transform:translate3d(4px,-14px,0) rotate(2.2deg)}
-}
-@keyframes pink-bob-b{
-  0%,100%{transform:translate3d(0,0,0) rotate(2deg)}
-  50%{transform:translate3d(-6px,12px,0) rotate(-1.6deg)}
-}
-@keyframes pink-bob-c{
-  0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}
-  50%{transform:translate3d(7px,-12px,0) rotate(-4deg)}
-}
-@keyframes pink-bob-d{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
-  50%{transform:translate3d(-5px,-10px,0) rotate(1.4deg)}
-}
-
 /* Slide 4: interactive concept site in a browser frame */
 .pal-pink .hslide-site{
   display:grid;
@@ -695,18 +667,8 @@ body.final{background:#F4F5F7;overflow-x:hidden}
   .pal-pink .hslide-check .rot-label{position:static;transform:none}
 }
 
-@media(prefers-reduced-motion:reduce){
-  .pal-pink .bob-a,.pal-pink .bob-b,.pal-pink .bob-c,.pal-pink .bob-d,
-  .pal-pink [data-magnet]{
-    animation:none !important;
-    transform:none !important;
-    transition:none !important;
-  }
-}
-
 .pal-pink .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pal-pink .hslide-f3 .float-doc{transform:none}
-.pal-pink .bob{position:relative;width:100%;height:100%}
 .pal-pink button.nb-card{appearance:none;-webkit-appearance:none;width:100%;text-align:left;font:inherit;cursor:pointer;color:inherit}
 
 /* Keep the resource fan from collapsing when flex align-items:center shrinks empty boxes */
